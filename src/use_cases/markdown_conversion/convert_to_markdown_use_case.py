@@ -1,4 +1,4 @@
-from typing import List, Optional, Union
+from typing import Optional, Union
 from starlette.responses import Response
 from ports.services.markdown_conversion_service import MarkdownConversionService
 from ports.services.pdf_analysis_service import PDFAnalysisService
@@ -27,7 +27,7 @@ class ConvertToMarkdownUseCase:
         else:
             analysis_result = self.pdf_analysis_service.analyze_pdf_layout(pdf_content, "", True, False)
 
-        segments: List[SegmentBox] = []
+        segments: list[SegmentBox] = []
         for item in analysis_result:
             if isinstance(item, dict):
                 segment = SegmentBox(
